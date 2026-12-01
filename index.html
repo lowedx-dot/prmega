@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garage – Photos de voitures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f1f3f5; --surface:#fff; --ink:#12171c; --muted:#5d6874; --line:#dde2e7;
+  --accent:#1f45d1; --accent-ink:#fff; --accent-soft:#e6ebfc;
+  --side:#10151a; --side-line:#262f38; --side-ink:#e9edf1; --side-muted:#8591a0;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d1115;--surface:#171d23;--ink:#eef1f4;--muted:#99a4b0;--line:#27303a;--accent:#7592ff;--accent-ink:#0b1022;--accent-soft:#1c2540;--side:#0a0d10;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0d1115;--surface:#171d23;--ink:#eef1f4;--muted:#99a4b0;--line:#27303a;--accent:#7592ff;--accent-ink:#0b1022;--accent-soft:#1c2540;--side:#0a0d10;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start}
+.content{flex:1;min-width:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+
+/* Panneau gauche */
+.side{width:264px;flex:none;position:sticky;top:0;height:100dvh;overflow-y:auto;background:var(--side);color:var(--side-ink);padding:26px 18px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px;padding:0 4px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-family:"Barlow Condensed",Impact,sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:.01em}
+.side label{font-size:.82rem;color:var(--side-muted);padding:0 4px;margin-top:8px}
+.field,.sel{width:100%;font:inherit;font-size:.95rem;color:var(--side-ink);background:#171e25;border:1px solid var(--side-line);border-radius:8px;padding:11px 13px}
+.field::placeholder{color:var(--side-muted)}
+.field:focus-visible,.sel:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.sel option{color:#12171c}
+.side-foot{margin-top:auto;font-size:.8rem;color:var(--side-muted);padding:18px 4px 0;border-top:1px solid var(--side-line)}
+
+/* Haut de page */
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+h1{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.98;letter-spacing:-.005em;margin:0;max-width:16ch}
+.sub{color:var(--muted);font-size:1.08rem;max-width:52ch;margin:18px 0 0}
+
+/* Barre d’outils */
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:26px 0 8px}
+h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:600;font-size:1.7rem;margin:0}
+.count{color:var(--muted);font-size:.92rem;padding-bottom:4px}
+
+/* Grille */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;padding:18px 0 72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.shot{position:relative}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.name{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:600;font-size:1.45rem;line-height:1.15}
+.btn{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:.95rem;background:var(--accent);color:var(--accent-ink);padding:12px 14px;border-radius:8px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn:hover{filter:brightness(1.08)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty{grid-column:1/-1;color:var(--muted);padding:40px 0}
+
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:860px){
+  .layout{flex-direction:column;align-items:stretch}
+  .side{width:100%;height:auto;position:static;padding:16px}
+  .brand{margin-bottom:10px}
+  .side-foot{display:none}
+  .wrap{padding:0 18px}
+  .hero{padding:36px 0 24px}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side" aria-label="Recherche et langue">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1f45d1"/><circle cx="20" cy="20" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg>
+    <b>Garage</b>
+  </div>
+  <label for="q">Recherche</label>
+  <input id="q" class="field" type="search" placeholder="Rechercher une voiture" autocomplete="off">
+  <label for="lang">Langue</label>
+  <select id="lang" class="sel"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select>
+  <div class="side-foot" id="sidefoot">© 2026 Garage</div>
+</aside>
+
+<div class="content" id="content">
+<div class="wrap">
+  <header class="hero">
+    <h1 id="h1">Photos de voitures</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <div class="tools">
+    <h2 id="h2">Parcourir</h2>
+    <div class="count" id="count"></div>
+  </div>
+  <main class="grid" id="grid"></main>
+
+  <footer id="foot"></footer>
+</div>
+</div>
+</div>
+
+<script>
+/* ====== POUR AJOUTER UNE VOITURE ======
+   Copie une ligne et change les 3 choses :
+   img  = adresse de la photo (ex : "photos/bmw.jpg")
+   name = nom de la voiture
+   mega = ton lien Mega
+   (si img est vide "", une image d'exemple s'affiche) */
+var CARS = [
+  {img:"mia.png", name:"mia khalifa", mega:"https://mega.nz/folder/UzYUBSib#QC_ccHTOWbOujjkwpudRhw"},
+  {img:"", name:"BMW M3 Competition", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Mercedes AMG GT", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Audi RS6 Avant", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Nissan GT-R R35", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Ford Mustang GT", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Porsche 911 GT3", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"BMW M3 Competition", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Mercedes AMG GT", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Audi RS6 Avant", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Nissan GT-R R35", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+  {img:"", name:"Ford Mustang GT", mega:"https://mega.nz/folder/XXXXXXXX#YYYYYYYY"},
+
+];
+
+var LANG='fr';
+var I18N={
+  fr:{h1:'Photos de voitures',sub:'Une collection de photos de voitures. Choisis un modèle, puis ouvre son lien Mega pour télécharger les images.',h2:'Parcourir',btn:'Ouvrir le lien Mega',cars:'voitures',none:'Aucune voiture trouvée.',ph:'Rechercher une voiture',sr:'Recherche',sl:'Langue',foot:'Les photos appartiennent à leurs auteurs.'},
+  en:{h1:'Car photos',sub:'A collection of car photos. Pick a model, then open its Mega link to download the images.',h2:'Browse',btn:'Open Mega link',cars:'cars',none:'No car found.',ph:'Search for a car',sr:'Search',sl:'Language',foot:'Photos belong to their respective authors.'},
+  ar:{h1:'صور سيارات',sub:'مجموعة صور سيارات. اختر موديل ثم افتح رابط Mega لتحميل الصور.',h2:'تصفّح',btn:'افتح رابط Mega',cars:'سيارات',none:'لا توجد سيارة.',ph:'ابحث عن سيارة',sr:'بحث',sl:'اللغة',foot:'الصور ملك أصحابها.'}
+};
+function T(){return I18N[LANG];}
+function $(id){return document.getElementById(id);}
+
+function placeholder(h){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">'
+   +'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl('+h+',38%,38%)"/><stop offset="1" stop-color="hsl('+h+',32%,20%)"/></linearGradient></defs>'
+   +'<rect width="400" height="300" fill="url(#g)"/>'
+   +'<rect y="226" width="400" height="74" fill="rgba(0,0,0,.28)"/>'
+   +'<path d="M58 214 L80 166 Q90 150 112 148 L190 144 Q215 120 252 120 L294 124 Q316 130 326 164 L350 172 Q362 176 362 192 L362 214 Z" fill="hsl('+h+',18%,93%)"/>'
+   +'<path d="M200 146 Q220 128 250 128 L286 131 Q300 136 308 158 L200 158 Z" fill="hsl('+h+',30%,28%)"/>'
+   +'<circle cx="120" cy="216" r="25" fill="#12171c"/><circle cx="120" cy="216" r="10" fill="#aab3bd"/>'
+   +'<circle cx="300" cy="216" r="25" fill="#12171c"/><circle cx="300" cy="216" r="10" fill="#aab3bd"/></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+function render(){
+  var grid=$('grid'); grid.innerHTML='';
+  var q=($('q').value||'').trim().toLowerCase();
+  var list=CARS.filter(function(c){return c.name.toLowerCase().indexOf(q)!==-1;});
+  if(!list.length){var e=document.createElement('p');e.className='empty';e.textContent=T().none;grid.appendChild(e);}
+  list.forEach(function(c,i){
+    var card=document.createElement('article'); card.className='card';
+    var shot=document.createElement('div'); shot.className='shot';
+    var img=document.createElement('img'); img.src=c.img||placeholder((i*57+200)%360); img.alt=c.name; img.loading='lazy';
+    shot.appendChild(img);
+    var info=document.createElement('div'); info.className='info';
+    var n=document.createElement('div'); n.className='name'; n.textContent=c.name;
+    var a=document.createElement('a'); a.className='btn'; a.href=c.mega; a.target='_blank'; a.rel='noopener noreferrer';
+    a.innerHTML='<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+    a.firstChild.textContent=T().btn;
+    info.appendChild(n); info.appendChild(a);
+    card.appendChild(shot); card.appendChild(info); grid.appendChild(card);
+  });
+  $('count').textContent=list.length+' '+T().cars;
+}
+
+function applyLang(){
+  var t=T(), c=$('content');
+  c.lang=LANG; c.dir=LANG==='ar'?'rtl':'ltr';
+  $('h1').textContent=t.h1; $('sub').textContent=t.sub; $('h2').textContent=t.h2; $('foot').textContent=t.foot;
+  $('q').placeholder=t.ph;
+  document.querySelector('label[for=q]').textContent=t.sr;
+  document.querySelector('label[for=lang]').textContent=t.sl;
+  render();
+}
+
+$('q').addEventListener('input',render);
+$('lang').addEventListener('change',function(e){LANG=e.target.value;applyLang();});
+applyLang();
+</script>
+</body>
+</html>
